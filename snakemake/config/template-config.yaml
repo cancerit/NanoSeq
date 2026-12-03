@@ -1,8 +1,57 @@
-# samplesheet tsv
+# Workflow input files
 samplesheet: "config/samplesheet.tsv"
+sample_normals: "config/sample_normals.tsv"
 
-# Nanoseq container file
+# Nanoseq containers
 sif: ""
+dsa_sif: ""
+merge_sif: ""
+cgpcavemanwrapper_sif: ""
+
+# Reference files
+reference: ""
+snp_bed: ""
+noise_bed: ""
+trinuc_freqs: ""
+
+# --excludeBED prep files
+baitset: ""
+exclude_genome: ""
+exclude_genome_bed: ""
+
+# Nanoseq settings
+nanoseq_threads: 8
+
+## cov
+min_mapq: 20 # minimum mapQ to include a duplex read
+cov_larger: 0 # only include contigs larger than this number
+
+## dsa
+min_duplex_depth: 2
+min_base_qual: 30
+
+## var and indel
+min_as_xs: 10
+max_vaf: 0.1
+min_cov: 25
+frac_clips: 0.2
+
+## var
+min_match_reads_per_strand: 0
+min_duplex_depth: 2
+frac_consensus: 0.9
+frac_indel: 0.2
+min_cycle: 8
+max_mismatch: 3
+min_proper_pair: 0
+con_base_qual: 45
+read_length: 144
+max_cycle: 8
+
+## indel
+min_duplex_length: 2
+id_excess_3_trim: 136
+id_excess_5_trim: 8
 
 # per-rule resources
 # threads are used for samtools -@ (de)compression threads.
