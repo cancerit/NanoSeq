@@ -1,6 +1,6 @@
 from helpers import helpers
 
-configfile: "config/template-config.yaml"
+configfile: "config/config.yaml"
 
 include: "rules/preprocessing.smk"
 include: "rules/bed.smk"

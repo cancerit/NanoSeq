@@ -70,7 +70,7 @@ rule merge_lanes:
     shell:
         # equivalent of PCAP merge in canpipe
         """
-        samtools merge -@ {threads} --output-fmt CRAM,no_ref -o {output.cram} {params.lanes}
+        samtools merge -f -@ {threads} --output-fmt CRAM,no_ref -o {output.cram} {params.lanes}
         samtools index -@ {threads} {output.cram} {output.crai}
         """
 

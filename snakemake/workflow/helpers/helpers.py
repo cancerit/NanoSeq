@@ -20,7 +20,7 @@ def parse_samplesheet(samplesheet: str) -> dict[dict[str]]:
 
     with open(samplesheet) as samples:
         for sample in csv.DictReader(samples, delimiter="\t"):
-            sample_list[sample["sample_id"]][sample["lane"]] = sample["path"]
+            sample_list[sample["id"]][sample["lane"]] = sample["path"]
 
     return sample_list
 
