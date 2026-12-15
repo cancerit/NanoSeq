@@ -64,7 +64,7 @@ threads:
 
 mem_mb:
   add_read_bundles: 2000
-  lane_dupmark: 12000
+  lane_dupmark: 24000
   merge_lanes: 4000
-  merged_dupmark: 12000
+  merged_dupmark: 24000
   make_neat_cram: 2000
