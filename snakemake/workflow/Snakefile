@@ -6,8 +6,6 @@ include: "rules/preprocessing.smk"
 include: "rules/bed.smk"
 include: "rules/nanoseq.smk"
 
-samplesheet = helpers.parse_samplesheet(config["samplesheet"])
-
 rule all:
     input:
         expand("results/{sample_id}/tmpNanoSeq/post/discardedvariants.vcf.gz",
