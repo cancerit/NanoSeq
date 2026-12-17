@@ -70,8 +70,3 @@ def get_neat_samples(sample_normals: str) -> list[str]:
     """
     sn = get_sample_normals(sample_normals)
     return [sample for sample, [normal, neat] in sn.items() if neat == 1]
-
-def validate_samplesheet(samplesheet: str):
-    s = parse_samplesheet(samplesheet)
-
-
