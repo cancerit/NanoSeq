@@ -2,14 +2,14 @@ from helpers import helpers
 
 configfile: "config/config.yaml"
 
-include: "rules/preprocessing.smk"
-include: "rules/bed.smk"
-include: "rules/nanoseq.smk"
-
 wildcard_constraints:
     # stops the wildcards crossing directory levels
     sample = "[^/]+",
     lane = "[^/]+"
+
+include: "rules/preprocessing.smk"
+include: "rules/bed.smk"
+include: "rules/nanoseq.smk"
 
 rule all:
     input:
