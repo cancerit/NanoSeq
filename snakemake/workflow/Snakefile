@@ -6,11 +6,16 @@ include: "rules/preprocessing.smk"
 include: "rules/bed.smk"
 include: "rules/nanoseq.smk"
 
+wildcard_constraints:
+    # stops the wildcards crossing directory levels
+    sample = "[^/]+",
+    lane = "[^/]+"
+
 rule all:
     input:
-        expand("results/{sample_id}/tmpNanoSeq/post/discardedvariants.vcf.gz",
-            sample_id = helpers.get_samples(config["sample_normals"])),
-        expand("results/{sample_id}/tmpNanoSeq/post/1.done",
-            sample_id = helpers.get_samples(config["sample_normals"])),
-        expand("results/{sample_id}/nanoseq_efficiency.tsv",
-            sample_id = helpers.get_neat_samples(config["sample_normals"]))
+        expand("results/{sample}/tmpNanoSeq/post/discardedvariants.vcf.gz",
+            sample = helpers.get_samples(config["sample_normals"])),
+        expand("results/{sample}/tmpNanoSeq/post/1.done",
+            sample = helpers.get_samples(config["sample_normals"])),
+        expand("results/{sample}/nanoseq_efficiency.tsv",
+            sample = helpers.get_neat_samples(config["sample_normals"]))

@@ -4,10 +4,10 @@ rule bed_prep:
         exclude_genome = config["exclude_genome"],
         exclude_genome_bed = config["exclude_genome_bed"]
     output:
-        temp(multiext("results/{sample_id}/regions2exclude.bed",
+        temp(multiext("results/{sample}/regions2exclude.bed",
             ".500.tmp", ".500.sorted.tmp", ".500.merge.tmp")),
-        bed = temp("results/{sample_id}/regions2exclude.bed"),
-        gz_bed = "results/{sample_id}/regions2exclude.bed.gz"
+        bed = temp("results/{sample}/regions2exclude.bed"),
+        gz_bed = "results/{sample}/regions2exclude.bed.gz"
     singularity:
         config["cgpcavemanwrapper_sif"]
     resources:

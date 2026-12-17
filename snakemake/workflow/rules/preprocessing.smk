@@ -2,11 +2,6 @@ from helpers import helpers
 
 samplesheet = helpers.parse_samplesheet(config["samplesheet"])
 
-wildcard_constraints:
-    # stops the wildcards crossing directory levels
-    sample = "[^/.]+",
-    lane = "[^/.]+"
-
 def get_lane_path(wildcards):
     return samplesheet[wildcards.sample][wildcards.lane]
 
