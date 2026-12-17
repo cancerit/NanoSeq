@@ -85,7 +85,7 @@ rule targeted_nanoseq_part:
         normal = get_normal_path,
         sample = get_sample_path,
         working_dir = "results/{sample}/tmpNanoSeq/cov",
-        exclude_regions = "results/{sample}/regions2exclude.bed.gz"
+        exclude_regions = "results/regions2exclude.bed.gz"
     output:
         "results/{sample}/tmpNanoSeq/part/1.done",
         out_dir = directory("results/{sample}/tmpNanoSeq/part"),
