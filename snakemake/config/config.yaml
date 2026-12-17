@@ -27,31 +27,32 @@ min_mapq: 20 # minimum mapQ to include a duplex read
 cov_larger: 0 # only include contigs larger than this number
 
 ## dsa
-min_duplex_depth: 2
-min_base_qual: 30
+min_base_qual: 30 # minimum base quality for normal
+
+## dsa and var
+min_duplex_depth: 2 # minimum duplex length
 
 ## var and indel
-min_as_xs: 10
-max_vaf: 0.1
-min_cov: 25
-frac_clips: 0.2
+min_as_xs: 10 # minimum AS-XS
+max_vaf: 0.1 # maximum normal VAF
+min_cov: 25 # minimum normal coverage
+frac_clips: 0.2 # fraction of clips
 
 ## var
-min_match_reads_per_strand: 0
-min_duplex_depth: 2
-frac_consensus: 0.9
-frac_indel: 0.2
-min_cycle: 8
-max_mismatch: 3
-min_proper_pair: 0
-con_base_qual: 45
-read_length: 144
-max_cycle: 8
+min_match_reads_per_strand: 0 # minimum matched normal reads per strand
+frac_consensus: 0.9 # minimum fraction of reads for consensus
+frac_indel: 0.2 # maximum fraction of reads with an indel
+min_cycle: 8 # minimum cycle number
+max_mismatch: 3 # maximum number of mismatches
+min_proper_pair: 0 # minimum fraction of reads that are proper-pairs
+con_base_qual: 45 # minimum consensus base quality
+read_length: 144 # read length (after 5' trimming)
+max_cycle: 8 # maximum cycle number
 
 ## indel
-min_duplex_length: 2
-id_excess_3_trim: 136
-id_excess_5_trim: 8
+min_duplex_length: 2 # minimum reads in a bundle
+id_excess_3_trim: 136 # excess bases above this value are trimmed from 3'
+id_excess_5_trim: 8 # bases to trim from 5' reads
 
 # per-rule resources
 # threads are used for samtools -@ (de)compression threads.
