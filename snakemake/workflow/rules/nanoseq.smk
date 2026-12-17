@@ -11,7 +11,10 @@ def get_normal_path(wildcards):
     if neat:
         return f"results/{normal_id}/files/{normal_id}.neat.cram"
     else:
-        return samplesheet[normal_id]
+        try:
+            return samplesheet[normal_id]["-"]
+        except KeyError:
+            return f"results/{normal_id}/files/{normal_id}.dupmark.cram"
 
 rule nanoseq_efficiency:
     input:

@@ -1,6 +1,5 @@
 import csv
 
-from collections import defaultdict
 from functools import cache
 
 from helpers import __version__
@@ -16,11 +15,18 @@ def parse_samplesheet(samplesheet: str) -> dict[dict[str]]:
     ...
     }
     """
-    sample_list = defaultdict(lambda: defaultdict(str))
+    sample_list = dict()
 
     with open(samplesheet) as samples:
         for sample in csv.DictReader(samples, delimiter="\t"):
-            sample_list[sample["id"]][sample["lane"]] = sample["path"]
+            sid = sample["id"].strip()
+            lane = sample["lane"].strip()
+            path = sample["path"].strip()
+
+            if sid not in sample_list.keys():
+                sample_list[sid] = {lane: path}
+            else:
+                sample_list[sid].update({lane: path})
 
     return sample_list
 
@@ -34,12 +40,16 @@ def get_sample_normals(sample_normals: str) -> dict[list[str]]:
     ...
     }
     """
-    sn_pairs = defaultdict(lambda: list(str))
+    sn_pairs = dict()
 
     # TODO: validate config to avoid obtuse crash messages
     with open(sample_normals) as sn:
         for pair in csv.DictReader(sn, delimiter="\t"):
-            sn_pairs[pair["sample_id"]] = [pair["normal_id"], int(pair["neat"])]
+            sid = pair["sample_id"].strip()
+            nid = pair["normal_id"].strip()
+            neat = int(pair["neat"].strip())
+
+            sn_pairs[sid] = [nid, neat]
 
     return sn_pairs
 
@@ -60,3 +70,8 @@ def get_neat_samples(sample_normals: str) -> list[str]:
     """
     sn = get_sample_normals(sample_normals)
     return [sample for sample, [normal, neat] in sn.items() if neat == 1]
+
+def validate_samplesheet(samplesheet: str):
+    s = parse_samplesheet(samplesheet)
+
+
