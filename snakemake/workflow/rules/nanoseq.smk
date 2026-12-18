@@ -1,12 +1,12 @@
 from helpers import helpers
 
 samplesheet = helpers.parse_samplesheet(config["samplesheet"])
+sn = helpers.get_sample_normals(config["sample_normals"])
 
 def get_sample_path(wildcards):
     return f"results/{wildcards.sample}/files/{wildcards.sample}.dupmark.cram"
 
 def get_normal_path(wildcards):
-    sn = helpers.get_sample_normals(config["sample_normals"])
     normal_id, neat = sn[wildcards.sample]
     if neat:
         return f"results/{normal_id}/files/{normal_id}.neat.cram"
@@ -21,7 +21,7 @@ rule nanoseq_efficiency:
         ref = config["reference"],
         baitset = config["baitset"],
         neat = "results/{sample}/files/{sample}.neat.cram",
-        duplex = "results/{sample}/files/{sample}.merged.cram"
+        duplex = "results/{sample}/files/{sample}.dupmark.cram",
     output:
         "results/{sample}/nanoseq_efficiency.tsv"
     singularity:
@@ -204,28 +204,6 @@ rule targeted_nanoseq_var:
                 -z {params.min_cov}
         """
 
-# NOTE: Potentially redundant, at least for newer versions of NanoSeq
-rule cram_to_bam:
-    input:
-        ref = config["reference"],
-        normal = get_normal_path
-    output:
-        "results/{sample}/tmpNanoSeq/tmp.bam"
-    resources:
-        walltime = 30,
-        mem_mb = 8000
-    threads: 1
-    shell:
-        r"""
-        if [[ {input.normal} =~ .bam$ ]]; then
-            ln -s {input.normal} {output}
-            ln -s {input.normal}.bai {output}.bai
-        else
-            samtools view --threads {threads} -b -T {input.ref} -o {output} {input.normal}
-            samtools index {output}
-        fi
-        """
-
 rule targeted_nanoseq_indel:
     input:
         ref = config["reference"],
@@ -234,7 +212,7 @@ rule targeted_nanoseq_indel:
         dsa = "results/{sample}/tmpNanoSeq/dsa/nfiles",
     output:
         "results/{sample}/tmpNanoSeq/indel/nfiles",
-        out_dir = directory("results/{sample}/tmpNanoSeq/indel/")
+        out_dir = directory("results/{sample}/tmpNanoSeq/indel")
     params:
         min_duplex_length = config["min_duplex_length"],
         id_excess_3_trim = config["id_excess_3_trim"],
@@ -295,7 +273,6 @@ rule targeted_nanoseq_post:
 
         NORMAL="{input.normal}"
         NORMAL=$(basename --suffix=.bam ${{NORMAL%.*}})
-
         echo $NORMAL > {output.norm_id}
 
         runNanoSeq.py \
