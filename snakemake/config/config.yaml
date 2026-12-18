@@ -1,0 +1,71 @@
+# Workflow input files
+samplesheet: "config/samplesheet.tsv"
+sample_normals: "config/sample_normals.tsv"
+
+# Nanoseq containers
+sif: ""
+dsa_sif: ""
+merge_sif: ""
+cgpcavemanwrapper_sif: ""
+
+# Reference files
+reference: ""
+snp_bed: ""
+noise_bed: ""
+trinuc_freqs: ""
+
+# --excludeBED prep files
+baitset: ""
+exclude_genome: ""
+exclude_genome_bed: ""
+
+# Nanoseq settings
+nanoseq_threads: 8
+
+## cov
+min_mapq: 20 # minimum mapQ to include a duplex read
+cov_larger: 0 # only include contigs larger than this number
+
+## dsa
+min_base_qual: 30 # minimum base quality for normal
+
+## dsa and var
+min_duplex_depth: 2 # minimum duplex length
+
+## var and indel
+min_as_xs: 10 # minimum AS-XS
+max_vaf: 0.1 # maximum normal VAF
+min_cov: 25 # minimum normal coverage
+frac_clips: 0.2 # fraction of clips
+
+## var
+min_match_reads_per_strand: 0 # minimum matched normal reads per strand
+frac_consensus: 0.9 # minimum fraction of reads for consensus
+frac_indel: 0.2 # maximum fraction of reads with an indel
+min_cycle: 8 # minimum cycle number
+max_mismatch: 3 # maximum number of mismatches
+min_proper_pair: 0 # minimum fraction of reads that are proper-pairs
+con_base_qual: 45 # minimum consensus base quality
+read_length: 144 # read length (after 5' trimming)
+max_cycle: 8 # maximum cycle number
+
+## indel
+min_duplex_length: 2 # minimum reads in a bundle
+id_excess_3_trim: 136 # excess bases above this value are trimmed from 3'
+id_excess_5_trim: 8 # bases to trim from 5' reads
+
+# per-rule resources
+# threads are used for samtools -@ (de)compression threads.
+# bamaddreadbundles is single-threaded so add_read_bundles is not in threads.
+threads:
+  lane_dupmark: 4
+  merge_lanes: 3
+  merged_dupmark: 4
+  make_neat_cram: 2
+
+mem_mb:
+  add_read_bundles: 2000
+  lane_dupmark: 24000
+  merge_lanes: 4000
+  merged_dupmark: 24000
+  make_neat_cram: 2000
