@@ -3,10 +3,9 @@ samplesheet: "config/samplesheet.tsv"
 sample_normals: "config/sample_normals.tsv"
 
 # Nanoseq containers
-sif: ""
-dsa_sif: ""
-merge_sif: ""
-cgpcavemanwrapper_sif: ""
+sif: "/software/CASM/singularity/targeted-nanoseq/targeted-nanoseq_4.0.0-beta2.sif"
+dsa_sif: "/software/CASM/singularity/nanoseq-dsa/nanoseq-dsa_4.0.0.sif"
+cgpcavemanwrapper_sif: "/software/CASM/singularity/cgpcavemanwrapper/cgpcavemanwrapper_1.19.1.sif"
 
 # Reference files
 reference: ""
