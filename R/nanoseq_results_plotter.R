@@ -32,7 +32,6 @@
 
 suppressPackageStartupMessages({
   library(data.table)
-  library(epitools)
   library(gridExtra)
   library(grid)
   library(Biostrings)

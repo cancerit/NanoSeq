@@ -63,7 +63,6 @@ if( (version$major == 3 && version$minor >=5) || version$major > 3) {
   ipak_bioc(c("VGAM"))
   ipak_bioc(c("ggplot2"))
   ipak_bioc(c("data.table"))
-  ipak_bioc(c("epitools")) 
   ipak_bioc(c("gridExtra"))
   ipak_bioc(c("seqinr"))
 } else {
