@@ -202,10 +202,10 @@ process NANOSEQ_DEDUP {
         if [ \$NLINES1 -gt 0 ] && [ \$NLINES2 -eq 0 ]; then
         ##
             ## *MODIFIED* (ao7): added -m parameter
-            ##randomreadinbundle -I $cram -O ./dedup/${meta.name}.neat.cram
-            randomreadinbundle -I $cram -O ./dedup/${meta.name}.neat.cram -m $m
+            ##randomreadinbundle -I $cram -O ./out/${meta.name}.neat.cram
+            randomreadinbundle -I $cram -O ./out/${meta.name}.neat.cram -m $m
             ##
-            samtools index ./dedup/${meta.name}.neat.cram
+            samtools index ./out/${meta.name}.neat.cram
         else
           ln -s ../$cram ./out/${meta.name}.neat.cram
           ln -s ../$index ./out/${meta.name}.neat.cram.crai
